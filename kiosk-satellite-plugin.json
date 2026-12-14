@@ -3,7 +3,7 @@
   "apiVersion": 1,
   "id": "waste-calendar",
   "name": "Waste Calendar",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "minAndroidSdk": 26,
   "minAppVersion": "2026.12.17",
   "entryClass": "io.github.wastecalendar.WastePlugin",
@@ -59,8 +59,14 @@
           {
             "key": "highlight",
             "type": "switch",
-            "name": "Heute und morgen hervorheben",
+            "name": "Heute und morgen farblich hervorheben",
             "default": true
+          },
+          {
+            "key": "highlight_background",
+            "type": "switch",
+            "name": "Heute und morgen: Zeilenhintergrund",
+            "default": false
           },
           {
             "key": "title_enabled",
