@@ -3,6 +3,7 @@ import me.jxl.kiosk.plugins.KioskPlugin;
 import me.jxl.kiosk.plugins.PluginHost;
 import java.time.*;
 import java.time.temporal.ChronoUnit;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.concurrent.*;
 
@@ -14,6 +15,8 @@ public final class WastePlugin implements KioskPlugin {
     private long generation;
     private String preference = "", calendar = "";
     private List<?> calendars = Collections.emptyList(), rawEvents = Collections.emptyList();
+
+    private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("EEE dd.MM.", Locale.GERMAN);
 
     @Override public synchronized void start(PluginHost h, Map<String,Object> settings) {
         host=h; shown=false; seenVisibility=false; seenCalendars=false; calendarsReady=false;
@@ -119,7 +122,6 @@ public final class WastePlugin implements KioskPlugin {
         ZoneId zone=ZoneId.systemDefault();
         Map<String,Object> d=new LinkedHashMap<>(); d.put("calendar",calendar); d.put("status",status);
         d.put("events",normalize(rawEvents,LocalDate.now(zone),zone));
-        d.put("german","de".equals(Locale.getDefault().getLanguage()));
         host.publishCardData("waste",d);
     }
     @Override public synchronized void stop() {
@@ -157,7 +159,7 @@ public final class WastePlugin implements KioskPlugin {
             String group=k.equals("other")?"other:"+raw.trim().toLowerCase(Locale.ROOT):k;
             if(!seen.add(day.toString()+"|"+raw)) continue;
             long days=ChronoUnit.DAYS.between(today,day);
-            Map<String,Object> row=new LinkedHashMap<>();row.put("day",day.toString());row.put("days",days);row.put("kind",k);row.put("group",group);row.put("label",raw.length()>1024?raw.substring(0,1024):raw);out.add(row);
+            Map<String,Object> row=new LinkedHashMap<>();row.put("day",day.toString());row.put("date",DATE.format(day));row.put("relative",days==0?"Heute":days==1?"Morgen":"in "+days+" Tagen");row.put("days",days);row.put("kind",k);row.put("group",group);row.put("label",raw.length()>256?raw.substring(0,256):raw);out.add(row);
         }
         out.sort(Comparator.comparing(o->(String)o.get("day")));
         Set<String> types=new HashSet<>(); for(Map<String,Object> row:out) row.put("first",types.add((String)row.remove("group")));
