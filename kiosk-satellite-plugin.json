@@ -3,12 +3,12 @@
   "apiVersion": 1,
   "id": "waste-calendar",
   "name": "Waste Calendar",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "minAndroidSdk": 26,
   "minAppVersion": "2026.12.17",
   "entryClass": "io.github.wastecalendar.WastePlugin",
-  "description": "Native, read-only waste collection calendar with configurable colors and upcoming dates.",
-  "author": "Waste Calendar contributors",
+  "description": "Upcoming waste collection dates from Home Assistant calendars, using the active Kiosk Satellite skin. German and English. / Kommende Abholtermine aus Home Assistant-Kalendern im aktiven Kiosk-Satellite-Skin. Deutsch und Englisch.",
+  "author": "Stylewarz3",
   "license": "Apache-2.0",
   "capabilities": [
     "dashboard.card",
@@ -19,20 +19,20 @@
     {
       "key": "calendar",
       "type": "entity",
-      "title": "Abfallkalender (optional)",
+      "title": "Calendar / Kalender (optional)",
       "domains": [
         "calendar"
       ],
       "default": "",
-      "description": "Leer lassen für automatische Auswahl aus den in Kiosk Satellite aktivierten Kalendern."
+      "description": "Leave blank for automatic detection / Leer lassen für automatische Erkennung"
     }
   ],
   "dashboard": {
     "cards": [
       {
         "key": "waste",
-        "name": "Abfallkalender",
-        "description": "Kommende Abholtermine mit Farben und Datum.",
+        "name": "Waste Calendar / Abfallkalender",
+        "description": "Upcoming waste collection dates / Kommende Abholtermine",
         "icon": "mdi:trash-can-outline",
         "group": "information",
         "template": "cards/waste.json",
@@ -42,9 +42,25 @@
         },
         "settings": [
           {
+            "key": "language",
+            "type": "select",
+            "name": "Language / Sprache",
+            "default": "de",
+            "options": [
+              {
+                "value": "de",
+                "label": "Deutsch"
+              },
+              {
+                "value": "en",
+                "label": "English"
+              }
+            ]
+          },
+          {
             "key": "count",
             "type": "number",
-            "name": "Anzahl Termine",
+            "name": "Number of dates / Anzahl Termine",
             "min": 1,
             "max": 12,
             "step": 1,
@@ -53,83 +69,84 @@
           {
             "key": "one_per_type",
             "type": "switch",
-            "name": "Nur nächster Termin je Abfallart",
+            "name": "Next per type / Nächster je Abfallart",
             "default": true
           },
           {
             "key": "highlight",
             "type": "switch",
-            "name": "Heute und morgen farblich hervorheben",
-            "default": true
+            "name": "Urgency text / Heute und morgen hervorheben",
+            "default": false
           },
           {
             "key": "highlight_background",
             "type": "switch",
-            "name": "Heute und morgen: Zeilenhintergrund",
+            "name": "Urgency background / Zeilenhintergrund",
             "default": false
           },
           {
             "key": "title_enabled",
             "type": "switch",
-            "name": "Überschrift anzeigen",
+            "name": "Show title / Überschrift anzeigen",
             "default": false
           },
           {
             "key": "show_date",
             "type": "switch",
-            "name": "Datum zusätzlich anzeigen",
+            "name": "Show date / Datum anzeigen",
             "default": true
           },
           {
             "key": "yellow_color",
             "type": "color",
-            "name": "Gelbe Tonne – Farbe",
+            "name": "Packaging / Gelbe Tonne – color / Farbe",
             "default": "#E5C747"
           },
           {
             "key": "yellow_icon",
             "type": "icon",
-            "name": "Gelbe Tonne – Icon",
+            "name": "Packaging / Gelbe Tonne – icon",
             "default": "mdi:trash-can"
           },
           {
             "key": "residual_color",
             "type": "color",
-            "name": "Restmüll – Farbe",
+            "name": "Residual / Restmüll – color / Farbe",
             "default": "#A0A5AE"
           },
           {
             "key": "residual_icon",
             "type": "icon",
-            "name": "Restmüll – Icon",
+            "name": "Residual / Restmüll – icon",
             "default": "mdi:trash-can"
           },
           {
             "key": "organic_color",
             "type": "color",
-            "name": "Biotonne – Farbe",
+            "name": "Organic / Biotonne – color / Farbe",
             "default": "#AE8B68"
           },
           {
             "key": "organic_icon",
             "type": "icon",
-            "name": "Biotonne – Icon",
+            "name": "Organic / Biotonne – icon",
             "default": "mdi:trash-can"
           },
           {
             "key": "paper_color",
             "type": "color",
-            "name": "Altpapier – Farbe",
+            "name": "Paper / Altpapier – color / Farbe",
             "default": "#80CF9D"
           },
           {
             "key": "paper_icon",
             "type": "icon",
-            "name": "Altpapier – Icon",
+            "name": "Paper / Altpapier – icon",
             "default": "mdi:trash-can"
           }
         ]
       }
     ]
-  }
+  },
+  "icon": "icon.png"
 }
