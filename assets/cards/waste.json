@@ -1,6 +1,5 @@
 {
   "type": "column",
-  "shell": false,
   "gap": 4,
   "let": {
     "events": "=data.waste.events ?? []",
@@ -32,7 +31,7 @@
         "type": "box",
         "radius": 8,
         "padding": 4,
-        "fill": "=config.highlight && item.days == 0 ? alpha('#F87171', 0.18) : config.highlight && item.days == 1 ? alpha('#F3B35E', 0.12) : '#00000000'",
+        "fill": "=config.highlight_background && item.days == 0 ? alpha('#F87171', 0.18) : config.highlight_background && item.days == 1 ? alpha('#F3B35E', 0.12) : '#00000000'",
         "child": {
           "type": "row",
           "gap": 10,
@@ -62,7 +61,7 @@
                   "type": "text",
                   "text": "=config.show_date ? item.date + ' · ' + item.relative : item.relative",
                   "size": "=size.state",
-                  "color": "=config.highlight && item.days == 0 ? '#F87171' : config.highlight && item.days == 1 ? '#F3B35E' : skin.muted",
+                  "color": "=config.highlight && item.days == 0 ? (skin.dark ? '#F87171' : '#B91C1C') : config.highlight && item.days == 1 ? (skin.dark ? '#F3B35E' : '#92400E') : skin.muted",
                   "max_lines": 1
                 }
               ]
