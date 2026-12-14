@@ -1,16 +1,73 @@
-# Waste Calendar 1.0.1
+# Waste Calendar
 
-Native Dashboard plugin for Kiosk Satellite 2026.12.17+ and Android API 26+. German card labels, active skin material and colors, with optional urgency backgrounds. No Home Assistant helpers, credentials or separate integration needed.
+Upcoming waste collection dates for Kiosk Satellite native dashboards. No extra Home Assistant sensors, templates or credentials.
 
-## Appearance (1.0.1)
-The card uses the active dashboard skin's material and text colors. The optional urgency row backgrounds (Today/Tomorrow) are off by default, independently of urgency text colors. Existing calendar selection, card type and previous setting keys are unchanged. The urgency text uses darker warning colors on light skins for contrast. A card-level background override can still affect the outer material.
+Kommende Abholtermine für native Kiosk-Satellite-Dashboards. Keine zusätzlichen Home-Assistant-Sensoren, Templates oder Zugangsdaten.
 
-## Calendar selection
-Enable the waste calendar in Kiosk Satellite under Settings > Calendar. The plugin reads `getCalendars` and follows `calendars.state`. It automatically selects a unique enabled calendar whose name or entity ID identifies waste collection (Abfall, Müll, Waste, Garbage, Entsorgung). If several calendars match, select the intended calendar in the plugin settings. An explicit selection must be one of the enabled kiosk calendars. A hidden calendar chip does not disable that calendar for this plugin. The plugin reads only the selected calendar's upcoming 90 days through the Home Assistant connection already used by Kiosk Satellite (`calendar.get_events`). It polls while a card is visible and refreshes on visibility or calendar changes. No calendar data are written. It retains the last successful data on error and displays a warning. A past event is excluded on refresh. No identifying calendar IDs are included in the repository.
+## Features / Funktionen
 
-## Build and installation
-This repository is source, **not an installable plugin ZIP**. The official SDK is pinned to commit `e7c1c5fa7256e0b9e1792e8af3da90e8203633b6`. The GitHub Actions workflow builds on pushes to main/master, manual dispatch and published releases, using JDK 21, Android platform 35 and build-tools 35.0.0. Java unit tests run after the official DEX build. Download the workflow artifact `waste-calendar-plugin`, extract it, and install the inner `waste-calendar-1.0.1.zip` using Plugin Manager > Developer Tools > Install from ZIP. Enable the plugin, then add Information > Abfallkalender to the native dashboard. Do not install the repository source archive or the outer Actions artifact. For GitHub-based installation, use a public repository and publish a release tag `v1.0.1`, allowing the workflow to attach the generated manifest, ZIP and checksum. The package is not published to Community Plugins automatically.
+- English and German card content / Englische und deutsche Karteninhalte
+- Automatic calendar detection, optional explicit selection / Automatische Kalendererkennung, optionale manuelle Auswahl
+- Upcoming 90 days, sorted and deduplicated / Nächste 90 Tage, sortiert und ohne Duplikate
+- Optional next collection per waste type / Optional nur der nächste Termin je Abfallart
+- Active dashboard skin and optional urgency indicators / Aktiver Dashboard-Skin und optionale Dringlichkeitshervorhebung
+- Configurable icons and colors for packaging, residual, organic and paper waste / Einstellbare Icons und Farben für Gelbe Tonne, Restmüll, Bio und Papier
 
-For a local build, clone the pinned official SDK alongside this project, set ANDROID_HOME and run `python3 /path/to/kiosk-satellite-plugins/tools/build.py /path/to/this/project --android-platform 35`. Set the kiosk timezone appropriately for local collection dates. The card settings control date display, count, one event per type, urgency highlighting and icons/colors; the source calendar is global to the plugin, not per card, because getCardSettings requires a later KS release. Runtime testing on a kiosk is still required.
+## Installation
 
-SDK docs: https://github.com/jxlarrea/kiosk-satellite-plugins/blob/main/docs/dashboard-cards.md and https://github.com/jxlarrea/kiosk-satellite-plugins/blob/main/docs/ks-api.md#calendars
+[![Install in Kiosk Satellite](https://kiosksatellite.com/img/badges/plugin-add.svg)](https://kiosksatellite.com/redirect/plugin/?repository=Stylewarz3/waste-calendar)
+
+Requires Kiosk Satellite **2026.12.17** or newer and Android API 26+. A published stable GitHub release is required for repository installation. The project is awaiting Community Plugins listing.
+
+1. Enable plugins in Settings > Plugin Manager.
+2. Select Add plugin, enter `https://github.com/Stylewarz3/waste-calendar` and choose Preview.
+3. Review the plugin, then Trust and install and enable it.
+4. Enable your waste calendar in Settings > Calendar.
+5. Add Waste Calendar / Abfallkalender from Information in the native dashboard editor.
+
+Deutsch: Plugins aktivieren, Repository über Add plugin hinzufügen, prüfen, installieren und aktivieren. Abfallkalender unter Settings > Calendar einschalten und die Karte unter Information hinzufügen. Nach Aufnahme im Community-Verzeichnis ist die Installation auch über Browse plugins möglich.
+
+## Calendar / Kalender
+
+The plugin detects a unique enabled calendar with a waste-related name or entity ID. If none or several match, select the intended enabled calendar in plugin settings. Hidden calendar chips do not disable the source. It reads only one selected calendar, not all calendars.
+
+Bei genau einem erkannten Abfallkalender ist keine manuelle Auswahl nötig. Bei mehreren oder keinem Treffer den gewünschten aktivierten Kalender in den Plugin-Einstellungen auswählen. Ausgeblendete Kalenderchips deaktivieren die Quelle nicht.
+
+Per-card source selection requires getCardSettings and cards.settings, unavailable through KS 2026.12.17. Until a compatible release is verified, all instances share the same source. Card appearance and language remain independent.
+
+## Card settings / Karteneinstellungen
+
+| Setting / Einstellung | Default / Standard | Meaning / Bedeutung |
+| --- | --- | --- |
+| Language / Sprache | Deutsch | German or English card content / Deutsch oder Englisch |
+| Number of dates / Anzahl Termine | 4 | 1–12 displayed entries / Angezeigte Termine |
+| Next per type / Nächster je Abfallart | On / An | First upcoming entry of each recognized type / Nächster Termin je Art |
+| Urgency text / Heute und morgen hervorheben | Off / Aus | Color date text for today and tomorrow / Datumstext einfärben |
+| Urgency background / Zeilenhintergrund | Off / Aus | Optional tinted rows for today and tomorrow / Optionale farbige Zeilen |
+| Show title / Überschrift anzeigen | Off / Aus | Display localized heading / Lokalisierte Überschrift |
+| Show date / Datum anzeigen | On / An | Absolute date alongside relative date / Datum zusätzlich zur relativen Angabe |
+| Packaging / Gelbe Tonne | #E5C747 | Color and icon independently configurable / Farbe und Icon separat einstellbar |
+| Residual / Restmüll | #A0A5AE | Color and icon / Farbe und Icon |
+| Organic / Biotonne | #AE8B68 | Color and icon / Farbe und Icon |
+| Paper / Altpapier | #80CF9D | Color and icon / Farbe und Icon |
+
+All four default icons are mdi:trash-can. Unrecognized event names are displayed as supplied by the source calendar; they are not machine-translated. The SDK manifest supports plain text labels, so editor labels are bilingual rather than automatically localized. The card language controls its heading, recognized waste types, dates, relative dates and status messages. The active skin controls material and primary/secondary text colors; native card size, visibility, actions and background overrides remain available.
+
+Alle vier Standard-Icons sind mdi:trash-can. Nicht erkannte Terminnamen werden unverändert angezeigt. Die Einstellungsbezeichnungen sind zweisprachig, da das SDK keine Übersetzungstabellen für Manifest-Texte dokumentiert. Die Kartensprache steuert Überschrift, bekannte Abfallarten, Datumsangaben und Statusmeldungen.
+
+## Privacy and interfaces / Datenschutz und Schnittstellen
+
+- `host.read`: getCalendars and calendars.state for enabled sources; getCardState and dashboard.cards to avoid polling when no card is shown.
+- `ha`: read-only calendar.get_events via host.haCall, for the selected calendar from local midnight to midnight 90 days later. Uses the existing Kiosk Satellite Home Assistant connection.
+- `dashboard.card`: publishCardData exposes bounded normalized results to the native card template.
+- Refresh on visibility or relevant calendar changes and every five minutes while visible. On request failure the last known upcoming dates remain in memory with a warning. Calendar selection changes clear old data. No persistent event storage, external network requests, telemetry, writes to Home Assistant or credentials handled by the plugin.
+
+Deutsch: Das Plugin nutzt ausschließlich die vorhandene HA-Verbindung, liest nur den ausgewählten Kalender und übergibt die Termine an die native Karte. Keine externen Dienste, Telemetrie, dauerhafte Speicherung oder Änderungen in Home Assistant. Die letzte erfolgreiche Abfrage bleibt bei Fehlern im Arbeitsspeicher verfügbar.
+
+## Development
+
+The official SDK is pinned to commit e7c1c5fa7256e0b9e1792e8af3da90e8203633b6. GitHub Actions uses JDK 21, Android platform 35 and build-tools 35.0.0, runs Java regression tests and packages a DEX plugin. Source archives and the outer Actions artifact are not installable. For developer testing, extract the inner plugin ZIP from the Actions artifact and install via Developer Tools > Install from ZIP. A release tag must match the intended version; published releases receive the manifest, ZIP and SHA-256 checksum from GitHub Actions.
+
+SDK: [Native cards](https://github.com/jxlarrea/kiosk-satellite-plugins/blob/main/docs/dashboard-cards.md), [Calendar API](https://github.com/jxlarrea/kiosk-satellite-plugins/blob/main/docs/ks-api.md#calendars), [Home Assistant API](https://github.com/jxlarrea/kiosk-satellite-plugins/blob/main/docs/home-assistant.md).
+
+Apache-2.0. Independent community project, not affiliated with Kiosk Satellite or Home Assistant.
