@@ -1,0 +1,49 @@
+name: Build Waste Calendar
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+  release:
+    types: [published]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: jxlarrea/kiosk-satellite-plugins
+          ref: e7c1c5fa7256e0b9e1792e8af3da90e8203633b6
+          path: official-sdk
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v4
+      - run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Build with official SDK
+        run: |
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            python3 official-sdk/tools/build.py "$GITHUB_WORKSPACE" --android-platform 35 --version "${GITHUB_REF_NAME#v}"
+          else
+            python3 official-sdk/tools/build.py "$GITHUB_WORKSPACE" --android-platform 35
+          fi
+      - name: Run Java unit tests
+        run: |
+          mkdir -p "$RUNNER_TEMP/waste-tests"
+          javac -encoding UTF-8 --release 8 -cp "dist/kiosk-plugin-sdk-1.jar:$ANDROID_HOME/platforms/android-35/android.jar" -d "$RUNNER_TEMP/waste-tests" $(find src tests -name '*.java')
+          java -cp "$RUNNER_TEMP/waste-tests:dist/kiosk-plugin-sdk-1.jar:$ANDROID_HOME/platforms/android-35/android.jar" io.github.wastecalendar.WasteTest
+      - uses: actions/upload-artifact@v4
+        with:
+          name: waste-calendar-plugin
+          path: |
+            dist/waste-calendar-*.zip
+            dist/waste-calendar-*.zip.sha256
+            dist/kiosk-satellite-plugin.json
+      - name: Publish release assets
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$GITHUB_REF_NAME" dist/*.zip dist/*.zip.sha256 dist/kiosk-satellite-plugin.json --clobber
