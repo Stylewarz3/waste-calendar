@@ -3,12 +3,13 @@
   "gap": 4,
   "let": {
     "events": "=data.waste.events ?? []",
-    "chosen": "=slice(filter(events, e => !config.one_per_type || e.first), 0, config.count)"
+    "chosen": "=slice(filter(events, e => !config.one_per_type || e.first), 0, config.count)",
+    "en": "=config.language == 'en'"
   },
   "children": [
     {
       "type": "text",
-      "text": "Abfallkalender",
+      "text": "=en ? 'Waste collection' : 'Abfallkalender'",
       "visible": "=config.title_enabled",
       "size": "=size.title",
       "weight": "medium",
@@ -16,7 +17,7 @@
     },
     {
       "type": "text",
-      "text": "=data.waste.status == 'select' ? 'Abfallkalender unter Kiosk Satellite > Calendar aktivieren und im Plugin auswählen' : data.waste.status == 'error' ? (len(chosen) > 0 ? 'Kalender nicht erreichbar – letzte Daten' : 'Kalender nicht erreichbar') : data.waste.status == 'ok' ? 'Keine bevorstehenden Abholtermine' : 'Abholtermine werden geladen …'",
+      "text": "=data.waste.status == 'select' ? (en ? 'Enable a waste calendar in Kiosk Satellite and select it in plugin settings' : 'Abfallkalender in Kiosk Satellite aktivieren und im Plugin auswählen') : data.waste.status == 'error' ? (len(chosen) > 0 ? (en ? 'Calendar unavailable – last known dates' : 'Kalender nicht erreichbar – letzte Daten') : (en ? 'Calendar unavailable' : 'Kalender nicht erreichbar')) : data.waste.status == 'ok' ? (en ? 'No upcoming collections' : 'Keine bevorstehenden Abholtermine') : (en ? 'Loading collection dates …' : 'Abholtermine werden geladen …')",
       "visible": "=len(chosen) == 0 || data.waste.status == 'error'",
       "size": "=size.state",
       "color": "skin.muted",
@@ -51,7 +52,7 @@
               "children": [
                 {
                   "type": "text",
-                  "text": "=item.label",
+                  "text": "=en ? (item.label_en ?? item.label) : item.label",
                   "size": "=size.name",
                   "weight": "medium",
                   "color": "skin.text",
@@ -59,7 +60,7 @@
                 },
                 {
                   "type": "text",
-                  "text": "=config.show_date ? item.date + ' · ' + item.relative : item.relative",
+                  "text": "=config.show_date ? (en ? (item.date_en ?? item.date) + ' · ' + (item.relative_en ?? item.relative) : item.date + ' · ' + item.relative) : (en ? (item.relative_en ?? item.relative) : item.relative)",
                   "size": "=size.state",
                   "color": "=config.highlight && item.days == 0 ? (skin.dark ? '#F87171' : '#B91C1C') : config.highlight && item.days == 1 ? (skin.dark ? '#F3B35E' : '#92400E') : skin.muted",
                   "max_lines": 1
