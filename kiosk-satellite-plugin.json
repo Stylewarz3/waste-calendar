@@ -75,7 +75,7 @@
           {
             "key": "highlight",
             "type": "switch",
-            "name": "Urgency text / Heute und morgen hervorheben",
+            "name": "Urgency text / Heute & morgen",
             "default": false
           },
           {
@@ -105,7 +105,7 @@
           {
             "key": "yellow_icon",
             "type": "icon",
-            "name": "Packaging / Gelbe Tonne – icon",
+            "name": "Packaging / Gelbe Tonne – Icon",
             "default": "mdi:trash-can"
           },
           {
@@ -117,7 +117,7 @@
           {
             "key": "residual_icon",
             "type": "icon",
-            "name": "Residual / Restmüll – icon",
+            "name": "Residual / Restmüll – Icon",
             "default": "mdi:trash-can"
           },
           {
@@ -129,7 +129,7 @@
           {
             "key": "organic_icon",
             "type": "icon",
-            "name": "Organic / Biotonne – icon",
+            "name": "Organic / Biotonne – Icon",
             "default": "mdi:trash-can"
           },
           {
@@ -141,7 +141,7 @@
           {
             "key": "paper_icon",
             "type": "icon",
-            "name": "Paper / Altpapier – icon",
+            "name": "Paper / Altpapier – Icon",
             "default": "mdi:trash-can"
           }
         ]
