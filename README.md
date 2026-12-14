@@ -13,6 +13,14 @@ Kommende Abholtermine für native Kiosk-Satellite-Dashboards. Keine zusätzliche
 - Active dashboard skin and optional urgency indicators / Aktiver Dashboard-Skin und optionale Dringlichkeitshervorhebung
 - Configurable icons and colors for packaging, residual, organic and paper waste / Einstellbare Icons und Farben für Gelbe Tonne, Restmüll, Bio und Papier
 
+## Previews / Vorschau
+
+Illustrative previews with example dates, not device screenshots. / Schematische Vorschauen mit Beispieldaten, keine Geräte-Screenshots.
+
+![German card, dark skin](docs/preview-de.svg)
+
+![English card, light skin](docs/preview-en.svg)
+
 ## Installation
 
 [![Install in Kiosk Satellite](https://kiosksatellite.com/img/badges/plugin-add.svg)](https://kiosksatellite.com/redirect/plugin/?repository=Stylewarz3/waste-calendar)
