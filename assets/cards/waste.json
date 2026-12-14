@@ -1,0 +1,75 @@
+{
+  "type": "column",
+  "shell": false,
+  "gap": 4,
+  "let": {
+    "events": "=data.waste.events ?? []",
+    "chosen": "=slice(filter(events, e => !config.one_per_type || e.first), 0, config.count)"
+  },
+  "children": [
+    {
+      "type": "text",
+      "text": "Abfallkalender",
+      "visible": "=config.title_enabled",
+      "size": "=size.title",
+      "weight": "medium",
+      "color": "skin.text"
+    },
+    {
+      "type": "text",
+      "text": "=data.waste.status == 'select' ? 'Abfallkalender unter Kiosk Satellite > Calendar aktivieren und im Plugin auswählen' : data.waste.status == 'error' ? (len(chosen) > 0 ? 'Kalender nicht erreichbar – letzte Daten' : 'Kalender nicht erreichbar') : data.waste.status == 'ok' ? 'Keine bevorstehenden Abholtermine' : 'Abholtermine werden geladen …'",
+      "visible": "=len(chosen) == 0 || data.waste.status == 'error'",
+      "size": "=size.state",
+      "color": "skin.muted",
+      "max_lines": 2
+    },
+    {
+      "type": "repeat",
+      "items": "=chosen",
+      "as": "item",
+      "gap": 3,
+      "template": {
+        "type": "box",
+        "radius": 8,
+        "padding": 4,
+        "fill": "=config.highlight && item.days == 0 ? alpha('#F87171', 0.18) : config.highlight && item.days == 1 ? alpha('#F3B35E', 0.12) : '#00000000'",
+        "child": {
+          "type": "row",
+          "gap": 10,
+          "align": "center",
+          "children": [
+            {
+              "type": "icon",
+              "icon": "=item.kind == 'yellow' ? config.yellow_icon : item.kind == 'residual' ? config.residual_icon : item.kind == 'organic' ? config.organic_icon : item.kind == 'paper' ? config.paper_icon : 'mdi:trash-can-outline'",
+              "color": "=item.kind == 'yellow' ? config.yellow_color : item.kind == 'residual' ? config.residual_color : item.kind == 'organic' ? config.organic_color : item.kind == 'paper' ? config.paper_color : (find(calendars, c => c.entity == data.waste.calendar).color ?? skin.primary)",
+              "size": "=size.disc * 0.7"
+            },
+            {
+              "type": "column",
+              "flex": 1,
+              "gap": 2,
+              "align": "start",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "=item.label",
+                  "size": "=size.name",
+                  "weight": "medium",
+                  "color": "skin.text",
+                  "max_lines": 1
+                },
+                {
+                  "type": "text",
+                  "text": "=config.show_date ? item.date + ' · ' + item.relative : item.relative",
+                  "size": "=size.state",
+                  "color": "=config.highlight && item.days == 0 ? '#F87171' : config.highlight && item.days == 1 ? '#F3B35E' : skin.muted",
+                  "max_lines": 1
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
