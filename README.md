@@ -6,7 +6,7 @@ Kommende Abholtermine für native Kiosk-Satellite-Dashboards. Keine zusätzliche
 
 ## Features / Funktionen
 
-- English and German card content / Englische und deutsche Karteninhalte
+- German interface; original calendar event names / Deutsche Oberfläche; Originalnamen der Kalendertermine
 - Automatic calendar detection, optional explicit selection / Automatische Kalendererkennung, optionale manuelle Auswahl
 - Upcoming 90 days, sorted and deduplicated / Nächste 90 Tage, sortiert und ohne Duplikate
 - Optional next collection per waste type / Optional nur der nächste Termin je Abfallart
@@ -19,8 +19,6 @@ Illustrative previews with example dates, not device screenshots. / Schematische
 
 ![German card, dark skin](docs/preview-de.svg)
 
-![English card, light skin](docs/preview-en.svg)
-
 ## Installation
 
 [![Install in Kiosk Satellite](https://kiosksatellite.com/img/badges/plugin-add.svg)](https://kiosksatellite.com/redirect/plugin/?repository=Stylewarz3/waste-calendar)
@@ -31,7 +29,7 @@ Requires Kiosk Satellite **2026.12.17** or newer and Android API 26+. A publishe
 2. Select Add plugin, enter `https://github.com/Stylewarz3/waste-calendar` and choose Preview.
 3. Review the plugin, then Trust and install and enable it.
 4. Enable your waste calendar in Settings > Calendar.
-5. Add Waste Calendar / Abfallkalender from Information in the native dashboard editor.
+5. Add Abfallkalender from Information in the native dashboard editor.
 
 Deutsch: Plugins aktivieren, Repository über Add plugin hinzufügen, prüfen, installieren und aktivieren. Abfallkalender unter Settings > Calendar einschalten und die Karte unter Information hinzufügen. Nach Aufnahme im Community-Verzeichnis ist die Installation auch über Browse plugins möglich.
 
@@ -41,27 +39,26 @@ The plugin detects a unique enabled calendar with a waste-related name or entity
 
 Bei genau einem erkannten Abfallkalender ist keine manuelle Auswahl nötig. Bei mehreren oder keinem Treffer den gewünschten aktivierten Kalender in den Plugin-Einstellungen auswählen. Ausgeblendete Kalenderchips deaktivieren die Quelle nicht.
 
-Per-card source selection requires getCardSettings and cards.settings, unavailable through KS 2026.12.17. Until a compatible release is verified, all instances share the same source. Card appearance and language remain independent.
+Per-card source selection requires getCardSettings and cards.settings, unavailable through KS 2026.12.17. Until a compatible release is verified, all instances share the same source. Card appearance remains independent.
 
 ## Card settings / Karteneinstellungen
 
 | Setting / Einstellung | Default / Standard | Meaning / Bedeutung |
 | --- | --- | --- |
-| Language / Sprache | Deutsch | German or English card content / Deutsch oder Englisch |
 | Number of dates / Anzahl Termine | 4 | 1–12 displayed entries / Angezeigte Termine |
 | Next per type / Nächster je Abfallart | On / An | First upcoming entry of each recognized type / Nächster Termin je Art |
 | Urgency text / Heute und morgen hervorheben | Off / Aus | Color date text for today and tomorrow / Datumstext einfärben |
 | Urgency background / Zeilenhintergrund | Off / Aus | Optional tinted rows for today and tomorrow / Optionale farbige Zeilen |
-| Show title / Überschrift anzeigen | Off / Aus | Display localized heading / Lokalisierte Überschrift |
+| Show title / Überschrift anzeigen | Off / Aus | Display heading / Überschrift anzeigen |
 | Show date / Datum anzeigen | On / An | Absolute date alongside relative date / Datum zusätzlich zur relativen Angabe |
 | Packaging / Gelbe Tonne | #E5C747 | Color and icon independently configurable / Farbe und Icon separat einstellbar |
 | Residual / Restmüll | #A0A5AE | Color and icon / Farbe und Icon |
 | Organic / Biotonne | #AE8B68 | Color and icon / Farbe und Icon |
 | Paper / Altpapier | #80CF9D | Color and icon / Farbe und Icon |
 
-All four default icons are mdi:trash-can. Unrecognized event names are displayed as supplied by the source calendar; they are not machine-translated. The SDK manifest supports plain text labels, so editor labels are bilingual rather than automatically localized. The card language controls its heading, recognized waste types, dates, relative dates and status messages. The active skin controls material and primary/secondary text colors; native card size, visibility, actions and background overrides remain available.
+All four default icons are mdi:trash-can. Calendar event titles are displayed in their original language (up to 256 characters); classification is only used for icons, colors and grouping. The card interface and settings are German in this release. The active skin controls material and primary/secondary text colors; native card size, visibility, actions and background overrides remain available.
 
-Alle vier Standard-Icons sind mdi:trash-can. Nicht erkannte Terminnamen werden unverändert angezeigt. Die Einstellungsbezeichnungen sind zweisprachig, da das SDK keine Übersetzungstabellen für Manifest-Texte dokumentiert. Die Kartensprache steuert Überschrift, bekannte Abfallarten, Datumsangaben und Statusmeldungen.
+Alle vier Standard-Icons sind mdi:trash-can. Kalendertermine werden in ihrer Originalsprache angezeigt (bis zu 256 Zeichen); die Erkennung dient nur Icons, Farben und Gruppierung. Oberfläche und Einstellungen sind in dieser Version deutsch.
 
 ## Privacy and interfaces / Datenschutz und Schnittstellen
 
