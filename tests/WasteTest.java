@@ -12,13 +12,15 @@ public class WasteTest {
  if(!WastePlugin.choose(Arrays.asList(waste,second),"").isEmpty())throw new AssertionError("ambiguous selection");
  if(!WastePlugin.choose(Arrays.asList(waste,second),"calendar.waste").equals("calendar.waste"))throw new AssertionError("explicit selection");
  if(!WastePlugin.choose(Arrays.asList(waste),"calendar.missing").isEmpty())throw new AssertionError("not configured");
- if(!rows.get(0).get("relative_en").equals("Today")||!rows.get(1).get("relative_en").equals("Tomorrow")||!rows.get(3).get("label_en").equals("Paper waste"))throw new AssertionError("English");
+ if(!rows.get(1).get("label").equals("Restabfallbehälter")||!rows.get(3).get("label").equals("Papierbehälter"))throw new AssertionError("Original calendar titles");
+ List<Map<String,Object>> foreign=WastePlugin.normalize(Arrays.asList(event(today.toString(),"Food waste"),event(today.toString(),"Déchets verts")),today,zone);
+ if(foreign.size()!=2||!foreign.get(0).get("label").equals("Food waste")||!foreign.get(1).get("label").equals("Déchets verts"))throw new AssertionError("Original foreign-language titles");
  if(!WastePlugin.kind("General waste").equals("residual")||!WastePlugin.kind("Food waste").equals("organic")||!WastePlugin.kind("Plastic packaging").equals("yellow")||!WastePlugin.kind("Cardboard").equals("paper")||!WastePlugin.kind("Forest collection").equals("other"))throw new AssertionError("classification");
  if(!WastePlugin.normalize(Arrays.asList(event(today.plusDays(90).toString(),"Paper waste")),today,zone).isEmpty())throw new AssertionError("date horizon");
  List<Object> many=new ArrayList<>();for(int i=0;i<60;i++)many.add(event(today.plusDays(i).toString(),"Paper waste"));many.add(event(today.plusDays(80).toString(),"Organic waste"));
  List<Map<String,Object>> limited=WastePlugin.normalize(many,today,zone);
  if(limited.size()!=25||!limited.get(24).get("kind").equals("organic")||!Boolean.TRUE.equals(limited.get(24).get("first")))throw new AssertionError("bounded data preserves next type");
- System.out.println("PASS: English labels, classification, date horizon and bounded publication");
+ System.out.println("PASS: original calendar titles, classification, date horizon and bounded publication");
  System.out.println("PASS: automatic, ambiguous, explicit, and missing calendar selection");
  System.out.println("PASS: sorting, German labels, date formats, timezone, duplicate filtering, next per type, past exclusion");}
 }
