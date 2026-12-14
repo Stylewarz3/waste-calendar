@@ -2,7 +2,6 @@ package io.github.wastecalendar;
 import me.jxl.kiosk.plugins.KioskPlugin;
 import me.jxl.kiosk.plugins.PluginHost;
 import java.time.*;
-import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 import java.util.*;
 import java.util.concurrent.*;
@@ -15,8 +14,6 @@ public final class WastePlugin implements KioskPlugin {
     private long generation;
     private String preference = "", calendar = "";
     private List<?> calendars = Collections.emptyList(), rawEvents = Collections.emptyList();
-    private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("EEE dd.MM.", Locale.GERMAN);
-    private static final DateTimeFormatter DATE_EN = DateTimeFormatter.ofPattern("EEE, d MMM", Locale.ENGLISH);
 
     @Override public synchronized void start(PluginHost h, Map<String,Object> settings) {
         host=h; shown=false; seenVisibility=false; seenCalendars=false; calendarsReady=false;
@@ -122,6 +119,7 @@ public final class WastePlugin implements KioskPlugin {
         ZoneId zone=ZoneId.systemDefault();
         Map<String,Object> d=new LinkedHashMap<>(); d.put("calendar",calendar); d.put("status",status);
         d.put("events",normalize(rawEvents,LocalDate.now(zone),zone));
+        d.put("german","de".equals(Locale.getDefault().getLanguage()));
         host.publishCardData("waste",d);
     }
     @Override public synchronized void stop() {
@@ -154,17 +152,15 @@ public final class WastePlugin implements KioskPlugin {
         for(Object event:events) {
             Map<?,?> m=map(event); LocalDate day=day(m.get("start"),zone); Object title=m.get("summary");
             if(day==null||day.isBefore(today)||!day.isBefore(today.plusDays(90))||!(title instanceof String)) continue;
-            String raw=((String)title).trim(); if(raw.isEmpty()) continue;
-            if(raw.length()>80) raw=raw.substring(0,80);
-            String k=kind(raw); String label=raw, labelEn=raw;
-            switch(k) {case "yellow":label="Gelbe Tonne";labelEn="Packaging waste";break;case "residual":label="Restmüll";labelEn="Residual waste";break;case "organic":label="Biotonne";labelEn="Organic waste";break;case "paper":label="Altpapier";labelEn="Paper waste";break;default:break;}
-            String group=k.equals("other")?"other:"+raw.toLowerCase(Locale.GERMAN):k;
-            if(!seen.add(day.toString()+"|"+group)) continue;
+            String raw=(String)title; if(raw.trim().isEmpty()) continue;
+            String k=kind(raw);
+            String group=k.equals("other")?"other:"+raw.trim().toLowerCase(Locale.ROOT):k;
+            if(!seen.add(day.toString()+"|"+raw)) continue;
             long days=ChronoUnit.DAYS.between(today,day);
-            Map<String,Object> row=new LinkedHashMap<>();row.put("day",day.toString());row.put("date",DATE.format(day));row.put("days",days);row.put("relative",days==0?"Heute":days==1?"Morgen":"in "+days+" Tagen");row.put("kind",k);row.put("group",group);row.put("label",label);row.put("label_en",labelEn);row.put("date_en",DATE_EN.format(day));row.put("relative_en",days==0?"Today":days==1?"Tomorrow":"in "+days+" days");out.add(row);
+            Map<String,Object> row=new LinkedHashMap<>();row.put("day",day.toString());row.put("days",days);row.put("kind",k);row.put("group",group);row.put("label",raw.length()>1024?raw.substring(0,1024):raw);out.add(row);
         }
         out.sort(Comparator.comparing(o->(String)o.get("day")));
-        Set<String> types=new HashSet<>(); for(Map<String,Object> row:out) row.put("first",types.add((String)row.get("group")));
+        Set<String> types=new HashSet<>(); for(Map<String,Object> row:out) row.put("first",types.add((String)row.remove("group")));
         // Bound publication size: keep earliest 24 plus first entries of later types (max 12 more).
         if(out.size()>24) { List<Map<String,Object>> limited=new ArrayList<>(out.subList(0,24)); for(int i=24;i<out.size() && limited.size()<36;i++) if(Boolean.TRUE.equals(out.get(i).get("first"))) limited.add(out.get(i)); out=limited; }
         return out;
