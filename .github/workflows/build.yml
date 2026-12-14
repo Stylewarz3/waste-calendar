@@ -35,6 +35,20 @@ jobs:
           mkdir -p "$RUNNER_TEMP/waste-tests"
           javac -encoding UTF-8 --release 8 -cp "dist/kiosk-plugin-sdk-1.jar:$ANDROID_HOME/platforms/android-35/android.jar" -d "$RUNNER_TEMP/waste-tests" $(find src tests -name '*.java')
           java -cp "$RUNNER_TEMP/waste-tests:dist/kiosk-plugin-sdk-1.jar:$ANDROID_HOME/platforms/android-35/android.jar" io.github.wastecalendar.WasteTest
+      - name: Validate manifest and ZIP using official community checker
+        run: |
+          python3 - <<'PY'
+          import sys, json, pathlib, hashlib
+          sys.path.insert(0, 'official-sdk/tools')
+          from community_plugins import validate_manifest, validate_package
+          dist = pathlib.Path('dist')
+          m = json.loads((dist / 'kiosk-satellite-plugin.json').read_text())
+          p = dist / (m['id'] + '-' + m['version'] + '.zip')
+          validate_manifest(m)
+          validate_package(p.read_bytes(), m)
+          assert (dist / (p.name + '.sha256')).read_text().strip() == hashlib.sha256(p.read_bytes()).hexdigest() + '  ' + p.name
+          print('PASS: official community manifest, ZIP and SHA-256 checks')
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: waste-calendar-plugin
