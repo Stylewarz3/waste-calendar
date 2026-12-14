@@ -1,5 +1,13 @@
-# Waste Calendar
+# Waste Calendar 1.0.0
 
-Native read-only waste collection calendar plugin for Kiosk Satellite 2026.12.17+. No additional Home Assistant sensors or automations required.
+Native Dashboard plugin for Kiosk Satellite 2026.12.17+ and Android API 26+. German card labels, transparent appearance and active skin colors. No Home Assistant helpers, credentials or separate integration needed.
 
-Source and build instructions follow in the initial implementation commit.
+## Calendar selection
+Enable the waste calendar in Kiosk Satellite under Settings > Calendar. The plugin reads `getCalendars` and follows `calendars.state`. It automatically selects a unique enabled calendar whose name or entity ID identifies waste collection (Abfall, Müll, Waste, Garbage, Entsorgung). If several calendars match, select the intended calendar in the plugin settings. An explicit selection must be one of the enabled kiosk calendars. A hidden calendar chip does not disable that calendar for this plugin. The plugin reads only the selected calendar's upcoming 90 days through the Home Assistant connection already used by Kiosk Satellite (`calendar.get_events`). It polls while a card is visible and refreshes on visibility or calendar changes. No calendar data are written. It retains the last successful data on error and displays a warning. A past event is excluded on refresh. No identifying calendar IDs are included in the repository.
+
+## Build and installation
+This repository is source, **not an installable plugin ZIP**. The official SDK is pinned to commit `e7c1c5fa7256e0b9e1792e8af3da90e8203633b6`. The GitHub Actions workflow builds on pushes to main/master, manual dispatch and published releases, using JDK 21, Android platform 35 and build-tools 35.0.0. Java unit tests run after the official DEX build. Download the workflow artifact `waste-calendar-plugin`, extract it, and install the inner `waste-calendar-1.0.0.zip` using Plugin Manager > Developer Tools > Install from ZIP. Enable the plugin, then add Information > Abfallkalender to the native dashboard. Do not install the repository source archive or the outer Actions artifact. For GitHub-based installation, use a public repository and publish a release tag `v1.0.0`, allowing the workflow to attach the generated manifest, ZIP and checksum. The package is not published to Community Plugins automatically.
+
+For a local build, clone the pinned official SDK alongside this project, set ANDROID_HOME and run `python3 /path/to/kiosk-satellite-plugins/tools/build.py /path/to/this/project --android-platform 35`. Set the kiosk timezone appropriately for local collection dates. The card settings control date display, count, one event per type, urgency highlighting and icons/colors; the source calendar is global to the plugin, not per card, because getCardSettings requires a later KS release. Runtime testing on a kiosk is still required.
+
+SDK docs: https://github.com/jxlarrea/kiosk-satellite-plugins/blob/main/docs/dashboard-cards.md and https://github.com/jxlarrea/kiosk-satellite-plugins/blob/main/docs/ks-api.md#calendars
