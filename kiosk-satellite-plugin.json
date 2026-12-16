@@ -3,7 +3,7 @@
   "apiVersion": 1,
   "id": "waste-calendar",
   "name": "Waste Calendar",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "minAndroidSdk": 26,
   "minAppVersion": "2026.12.17",
   "entryClass": "io.github.wastecalendar.WastePlugin",
