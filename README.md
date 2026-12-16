@@ -6,12 +6,12 @@ Kommende Abholtermine für native Kiosk-Satellite-Dashboards. Keine zusätzliche
 
 ## Features / Funktionen
 
-- German interface; original calendar event names / Deutsche Oberfläche; Originalnamen der Kalendertermine
+- German interface; original or custom calendar event names / Deutsche Oberfläche; originale oder eigene Terminnamen
 - Automatic calendar detection, optional explicit selection / Automatische Kalendererkennung, optionale manuelle Auswahl
 - Upcoming 90 days, sorted and deduplicated / Nächste 90 Tage, sortiert und ohne Duplikate
 - Optional next collection per waste type / Optional nur der nächste Termin je Abfallart
 - Active dashboard skin and optional urgency indicators / Aktiver Dashboard-Skin und optionale Dringlichkeitshervorhebung
-- Configurable icons and colors for packaging, residual, organic and paper waste / Einstellbare Icons und Farben für Gelbe Tonne, Restmüll, Bio und Papier
+- Configurable names, icons and colors for packaging, residual, organic and paper waste / Einstellbare Bezeichnungen, Icons und Farben für Gelbe Tonne, Restmüll, Bio und Papier
 
 ## Previews / Vorschau
 
@@ -56,9 +56,9 @@ Per-card source selection requires getCardSettings and cards.settings, unavailab
 | Organic / Biotonne | #AE8B68 | Color and icon / Farbe und Icon |
 | Paper / Altpapier | #80CF9D | Color and icon / Farbe und Icon |
 
-All four default icons are mdi:trash-can. Calendar event titles are displayed in their original language (up to 256 characters); classification is only used for icons, colors and grouping. The card interface and settings are German in this release. The active skin controls material and primary/secondary text colors; native card size, visibility, actions and background overrides remain available.
+All four default icons are mdi:trash-can. Calendar event titles are displayed in their original language (up to 256 characters) unless an optional custom name is set for the recognized waste type in the card settings. Empty names retain the original title. Classification, sorting and grouping are unchanged. The card interface and settings are German in this release. The active skin controls material and primary/secondary text colors; native card size, visibility, actions and background overrides remain available.
 
-Alle vier Standard-Icons sind mdi:trash-can. Kalendertermine werden in ihrer Originalsprache angezeigt (bis zu 256 Zeichen); die Erkennung dient nur Icons, Farben und Gruppierung. Oberfläche und Einstellungen sind in dieser Version deutsch.
+Alle vier Standard-Icons sind mdi:trash-can. Kalendertermine werden in ihrer Originalsprache angezeigt (bis zu 256 Zeichen), sofern keine eigene Bezeichnung für die erkannte Abfallart in den Karteneinstellungen hinterlegt wurde. Leere Namensfelder behalten den Originaltitel bei. Erkennung, Sortierung und Gruppierung bleiben unverändert. Oberfläche und Einstellungen sind in dieser Version deutsch.
 
 ## Privacy and interfaces / Datenschutz und Schnittstellen
 

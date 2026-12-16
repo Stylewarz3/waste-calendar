@@ -60,7 +60,7 @@
                   "children": [
                     {
                       "type": "text",
-                      "text": "=item.label",
+                      "text": "=item.kind == 'yellow' && config.yellow_label ? config.yellow_label : item.kind == 'residual' && config.residual_label ? config.residual_label : item.kind == 'organic' && config.organic_label ? config.organic_label : item.kind == 'paper' && config.paper_label ? config.paper_label : item.label",
                       "size": "=size.name",
                       "weight": "medium",
                       "color": "skin.text",

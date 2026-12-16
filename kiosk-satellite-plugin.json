@@ -3,11 +3,11 @@
   "apiVersion": 1,
   "id": "waste-calendar",
   "name": "Waste Calendar",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "minAndroidSdk": 26,
   "minAppVersion": "2026.12.17",
   "entryClass": "io.github.wastecalendar.WastePlugin",
-  "description": "Upcoming waste collection dates from Home Assistant calendars, using the active Kiosk Satellite skin. German interface; original calendar titles. / Kommende Abholtermine aus Home Assistant-Kalendern im aktiven Kiosk-Satellite-Skin. Deutsche Oberfläche; Original-Terminnamen.",
+  "description": "Upcoming waste collection dates from Home Assistant calendars, using the active Kiosk Satellite skin. German interface; customizable calendar titles. / Kommende Abholtermine aus Home Assistant-Kalendern im aktiven Kiosk-Satellite-Skin. Deutsche Oberfläche; Anpassbare Terminnamen.",
   "author": "Stylewarz3",
   "license": "Apache-2.0",
   "capabilities": [
@@ -81,6 +81,13 @@
             "default": true
           },
           {
+            "key": "yellow_label",
+            "type": "text",
+            "name": "Gelbe Tonne – Bezeichnung",
+            "placeholder": "Originalname aus Kalender",
+            "default": ""
+          },
+          {
             "key": "yellow_color",
             "type": "color",
             "name": "Gelbe Tonne – Farbe",
@@ -91,6 +98,13 @@
             "type": "icon",
             "name": "Gelbe Tonne – Icon",
             "default": "mdi:trash-can"
+          },
+          {
+            "key": "residual_label",
+            "type": "text",
+            "name": "Restmüll – Bezeichnung",
+            "placeholder": "Originalname aus Kalender",
+            "default": ""
           },
           {
             "key": "residual_color",
@@ -105,6 +119,13 @@
             "default": "mdi:trash-can"
           },
           {
+            "key": "organic_label",
+            "type": "text",
+            "name": "Biotonne – Bezeichnung",
+            "placeholder": "Originalname aus Kalender",
+            "default": ""
+          },
+          {
             "key": "organic_color",
             "type": "color",
             "name": "Biotonne – Farbe",
@@ -115,6 +136,13 @@
             "type": "icon",
             "name": "Biotonne – Icon",
             "default": "mdi:trash-can"
+          },
+          {
+            "key": "paper_label",
+            "type": "text",
+            "name": "Altpapier – Bezeichnung",
+            "placeholder": "Originalname aus Kalender",
+            "default": ""
           },
           {
             "key": "paper_color",
